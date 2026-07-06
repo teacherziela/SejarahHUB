@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ms">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Panel Pentadbir | Sejarah Hub AI</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-orb orb1"></div><div class="bg-orb orb2"></div>
+  <header class="hero small">
+    <img src="assets/logo-smktj2.jpg" class="logo" alt="Logo SMK Taman Jasmin 2">
+    <div>
+      <p class="eyebrow">Panel Pentadbir</p>
+      <h1>Urus Ahli Panitia</h1>
+      <p class="subtitle"><a href="index.html">← Kembali ke Portal</a></p>
+    </div>
+  </header>
+
+  <main class="wrap admin-layout">
+    <section class="glass form-card">
+      <h2 id="formTitle">➕ Tambah Biodata Guru</h2>
+      <form id="guruForm">
+        <input type="hidden" id="guruId" />
+        <label>Nama Guru<input id="nama" required placeholder="Contoh: Zamzila binti Mohamat"></label>
+        <label>Jawatan<input id="jawatan" placeholder="Contoh: Penolong Ketua Panitia Sejarah"></label>
+        <label>Opsyen<input id="opsyen" placeholder="Contoh: Sejarah / Pendidikan Sejarah"></label>
+        <label>Ijazah / Kelayakan<input id="ijazah" placeholder="Contoh: Ijazah Sarjana Muda Pendidikan Sejarah"></label>
+        <label>Pengalaman Mengajar Sejarah<input id="pengalaman" placeholder="Contoh: 15 tahun mengajar Sejarah Tingkatan 1 & 2"></label>
+        <label>Kelas Diajar<input id="kelas" placeholder="Contoh: 1 Adil, 2 Ehsan, 2 Gigih"></label>
+        <label>Kepakaran<textarea id="kepakaran" placeholder="Contoh: PBD, KBAT, AI Pendidikan, Looker Studio"></textarea></label>
+        <label>Pencapaian<textarea id="pencapaian" placeholder="Contoh: Inovasi PdP, penghasilan BBM digital"></textarea></label>
+        <label>Email<input id="email" type="email" placeholder="email@moe-dl.edu.my"></label>
+        <label>Telefon<input id="telefon" placeholder="Contoh: 012-xxxxxxx"></label>
+        <label>Link Gambar Guru<input id="gambar" placeholder="Tampal link gambar Google Drive / URL gambar"></label>
+        <div class="actions">
+          <button type="submit" class="primary">💾 Simpan</button>
+          <button type="button" onclick="resetForm()">Reset</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="glass table-card">
+      <div class="panel-head">
+        <h2>📋 Senarai Guru</h2>
+        <input id="adminSearch" placeholder="Cari guru...">
+      </div>
+      <div id="adminList" class="admin-list"></div>
+      <p class="note">Data demo disimpan dalam browser dahulu. Nanti boleh sambung Google Sheets.</p>
+    </section>
+  </main>
+  <script src="admin.js"></script>
+</body>
+</html>

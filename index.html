@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ms">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sejarah Hub AI | SMK Taman Jasmin 2</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-orb orb1"></div><div class="bg-orb orb2"></div>
+  <header class="hero">
+    <img src="assets/logo-smktj2.jpg" class="logo" alt="Logo SMK Taman Jasmin 2">
+    <div>
+      <p class="eyebrow">Smart History Management System</p>
+      <h1>SEJARAH HUB AI</h1>
+      <p class="subtitle">Panitia Sejarah SMK Taman Jasmin 2</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="glass dashboard">
+      <div>
+        <h2>Selamat datang, Cikgu</h2>
+        <p>Semua bahan Panitia Sejarah dalam satu pusat: PBD, DSKP, buku teks, analisis item, biodata guru dan BBM digital.</p>
+      </div>
+      <a class="adminBtn" href="admin.html">🔐 Panel Pentadbir</a>
+    </section>
+
+    <section class="hex-grid" id="menuGrid"></section>
+
+    <section class="glass panel" id="contentPanel">
+      <div class="panel-head">
+        <h2 id="panelTitle">👥 Ahli Panitia</h2>
+        <input id="searchGuru" placeholder="Cari nama guru..." />
+      </div>
+      <div id="guruGrid" class="guru-grid"></div>
+    </section>
+  </main>
+
+  <dialog id="profileDialog" class="dialog">
+    <button class="close" onclick="closeProfile()">×</button>
+    <div id="profileBody"></div>
+  </dialog>
+
+  <footer>Versi 3.0 • Dibangunkan untuk Panitia Sejarah SMK Taman Jasmin 2</footer>
+  <script src="script.js"></script>
+</body>
+</html>

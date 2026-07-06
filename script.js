@@ -1,0 +1,20 @@
+const LINKS={
+ pbd:'https://docs.google.com/spreadsheets/d/1NE4UcW7K4G_nVcxL0vU0_CVtAubzu6yOkKAWRLiVooU/edit?usp=sharing',
+ analisis:'https://docs.google.com/spreadsheets/d/1cqU40Yn90G1pDf9PklITndmXiMqD5Nq06uyML7Mjk6Q/edit?usp=sharing',
+ formPbd:'https://script.google.com/a/macros/moe-dl.edu.my/s/AKfycbznXQAaaVpkEak4_JHoJJ_v7-lzUh8cBFwzalj4yg8l/dev',
+ dskp1:'https://drive.google.com/file/d/1zqPOLJgr5Dvd5Z_nmvKxRNLkULBe9rKt/view?usp=drive_link',
+ dskp2:'https://drive.google.com/file/d/1crhEhLfbtNnPqG38Ys3NDg3vsXbH5YNX/view?usp=drive_link',
+ buku1:'https://drive.google.com/file/d/12nO1jJdbzf7qy0aSXxjgHnXHdgsQ6pTl/view?usp=drive_link',
+ buku2:'https://drive.google.com/file/d/135m2IqsojN7xXrBoBut7WQP1AFkWsPdA/view?usp=drive_link',
+ bank:'https://drive.google.com/drive/folders/1R77LD2ZabE2oG4LdYfUzWxa_2vmOnfoP?usp=drive_link'
+};
+const demo=[{id:'z1',nama:'Zamzila binti Mohamat',jawatan:'Penolong Ketua Panitia Sejarah',opsyen:'Sejarah',ijazah:'Ijazah Sarjana Muda Pendidikan',pengalaman:'Mengajar Sejarah Tingkatan 1 dan 2',kelas:'Tingkatan 1 & Tingkatan 2',kepakaran:'PBD, KBAT, AI Pendidikan, Looker Studio, AppSheet, AR SmartCube, Game Sejarah',pencapaian:'Pembangunan bahan digital dan portal panitia',email:'',telefon:'',gambar:''}];
+function getGurus(){return JSON.parse(localStorage.getItem('sejarahHubGuru')||'null')||demo}
+function driveImg(url){if(!url)return'';const m=url.match(/\/d\/([^/]+)/)||url.match(/[?&]id=([^&]+)/);return m?`https://drive.google.com/thumbnail?id=${m[1]}&sz=w600`:url}
+const menus=[['👥','Ahli Panitia','panel'],['📝','Isi PBD','formPbd'],['📊','Dashboard PBD','pbd'],['📈','Analisis Item','analisis'],['📘','DSKP T1','dskp1'],['📗','DSKP T2','dskp2'],['📖','Buku Teks T1','buku1'],['📚','Buku Teks T2','buku2'],['🗂️','Bank Soalan','bank'],['🤖','AI Sejarah','soon'],['🎮','BBM / AR / Game','soon']];
+function buildMenus(){document.getElementById('menuGrid').innerHTML=menus.map(m=>`<div class="hex" onclick="openMenu('${m[2]}')"><div><span>${m[0]}</span><b>${m[1]}</b></div></div>`).join('')}
+function openMenu(key){if(key==='panel'){document.getElementById('contentPanel').scrollIntoView({behavior:'smooth'});return} if(key==='soon'){alert('Modul ini disediakan untuk versi seterusnya.');return} window.open(LINKS[key],'_blank')}
+function renderGurus(){const q=(document.getElementById('searchGuru')?.value||'').toLowerCase();const list=getGurus().filter(g=>(g.nama+g.jawatan+g.kepakaran).toLowerCase().includes(q));document.getElementById('guruGrid').innerHTML=list.map(g=>{const img=driveImg(g.gambar);const avatar=img?`<img class="avatar" src="${img}" onerror="this.outerHTML='<div class=avatar>👩‍🏫</div>'">`:`<div class="avatar">👩‍🏫</div>`;const tags=(g.kepakaran||'').split(',').slice(0,4).map(t=>`<span class="tag">${t.trim()}</span>`).join('');return `<article class="guru-card" onclick="showProfile('${g.id}')">${avatar}<h3>${g.nama}</h3><p class="muted">${g.jawatan||'Guru Sejarah'}</p><div class="tags">${tags}</div></article>`}).join('')||'<p class="muted">Tiada data guru ditemui.</p>'}
+function showProfile(id){const g=getGurus().find(x=>x.id===id);if(!g)return;const img=driveImg(g.gambar);const avatar=img?`<img class="avatar" src="${img}" onerror="this.outerHTML='<div class=avatar>👩‍🏫</div>'">`:`<div class="avatar">👩‍🏫</div>`;document.getElementById('profileBody').innerHTML=`<div class="profile"><div class="profile-top">${avatar}<div><h2>${g.nama}</h2><p class="muted">${g.jawatan||'Guru Sejarah'}</p></div></div><dl><dt>Opsyen</dt><dd>${g.opsyen||'-'}</dd><dt>Ijazah / Kelayakan</dt><dd>${g.ijazah||'-'}</dd><dt>Pengalaman Sejarah</dt><dd>${g.pengalaman||'-'}</dd><dt>Kelas Diajar</dt><dd>${g.kelas||'-'}</dd><dt>Kepakaran</dt><dd>${g.kepakaran||'-'}</dd><dt>Pencapaian</dt><dd>${g.pencapaian||'-'}</dd><dt>Email</dt><dd>${g.email||'-'}</dd><dt>Telefon</dt><dd>${g.telefon||'-'}</dd></dl></div>`;document.getElementById('profileDialog').showModal()}
+function closeProfile(){document.getElementById('profileDialog').close()}
+buildMenus();renderGurus();document.getElementById('searchGuru').addEventListener('input',renderGurus);
